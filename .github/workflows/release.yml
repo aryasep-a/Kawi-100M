@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DATA_REPO: ${{ vars.KAWI_DATA_REPO || 'KawiLM/kawi-corpus' }}
-      CKPT_REPO: ${{ inputs.stage == 'base' && (vars.KAWI_CKPT_REPO || 'KawiLM/kawi-100m-ckpt') || (vars.KAWI_SFT_CKPT_REPO || 'KawiLM/kawi-100m-instruct-v2-ckpt') }}
+      CKPT_REPO: ${{ inputs.stage == 'base' && (vars.KAWI_CKPT_REPO || 'KawiLM/kawi-100m-ckpt') || (vars.KAWI_SFT_CKPT_REPO || 'KawiLM/kawi-100m-sft-ckpt') }}
       RELEASE_REPO: ${{ inputs.stage == 'base' && 'KawiLM/kawi-100m' || 'KawiLM/kawi-100m-instruct' }}
       CONFIG: ${{ inputs.stage == 'base' && 'configs/kawi-100m.yaml' || 'configs/kawi-100m-sft.yaml' }}
       VERSION: ${{ inputs.version }}
@@ -56,15 +56,24 @@ jobs:
           import os
           from huggingface_hub import hf_hub_download, snapshot_download
           e = os.environ
-          for f in ("best.pt", "eval.json"):
-              hf_hub_download(e["CKPT_REPO"], f, local_dir="artifacts/ckpt")
+          hf_hub_download(e["CKPT_REPO"], "best.pt", local_dir="artifacts/ckpt")
+          try:
+              hf_hub_download(e["CKPT_REPO"], "eval.json", local_dir="artifacts/ckpt")
+          except Exception as err:
+              print("eval.json tidak ada di ckpt repo — akan dihitung ulang:", err)
           snapshot_download(e["DATA_REPO"], repo_type="dataset", local_dir="artifacts/data",
-                            allow_patterns=["tokenizer/*"])
+                            allow_patterns=["tokenizer/*", "eval/golden.jsonl", "shards/*"])
           try:
               hf_hub_download(e["RELEASE_REPO"], "eval.json", local_dir="artifacts/current")
           except Exception as err:
               print("belum ada rilis sebelumnya:", err)
           PY
+      - name: Hitung eval jika ckpt repo tidak menyertakannya (jalur SFT)
+        if: ${{ !hashFiles('artifacts/ckpt/eval.json') }}
+        run: |
+          timeout 45m kawi eval --ckpt artifacts/ckpt/best.pt --tokenizer artifacts/data/tokenizer \
+            --data-dir artifacts/data/shards --max-tokens 2000000 --out artifacts/ckpt/eval.json
+          python -c "import json; e=json.load(open('artifacts/ckpt/eval.json')); print('loss', e.get('loss'), 'bpb', e.get('bpb'))"
       - name: Gerbang eval
         env:
           RELEASE_FORCE: ${{ inputs.force == true && 'true' || 'false' }}
