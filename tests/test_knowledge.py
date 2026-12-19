@@ -10,7 +10,8 @@ from kawi.tokenizer import BOS, KawiTokenizer
 
 def test_stackexchange_site_filter():
     src = PARTS["tech-p00"].sources[0]
-    assert "serverfault.com" in TECH_SITES and "stackoverflow.com" not in TECH_SITES
+    assert "serverfault.com" in TECH_SITES
+    assert not any(site == "stackoverflow.com" for site in TECH_SITES)  # exact match (CodeQL URL-substring)
     row = {"text": "How to restart nginx?\n    sudo systemctl restart nginx", "metadata": {"site": "serverfault.com"}}
     assert keep(row, src) and _record(row)["text"].startswith("How")
     assert not keep({**row, "metadata": {"site": "cooking.stackexchange.com"}}, src)
