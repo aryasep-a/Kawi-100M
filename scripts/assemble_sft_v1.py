@@ -51,6 +51,8 @@ def main():
     for src, path in FILES.items():
         print(f"[{src}] baca raw...", flush=True)
         raw = list(read_jsonl(path))
+        # deterministik: urutan tulis file raw tak boleh pengaruhi dedup/sample
+        raw.sort(key=lambda r: json.dumps(r, sort_keys=True, ensure_ascii=False))
         cap = CAPS[src]
         if cap is not None and len(raw) > cap * 2:
             raw = random.Random(a.seed).sample(raw, cap * 2)  # oversample 2x utk buffer filter
