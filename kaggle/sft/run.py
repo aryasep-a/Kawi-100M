@@ -89,7 +89,16 @@ sh(
 )
 
 # --- 3. konversi semua sumber (converter v3; limit = 2x cap utk buffer assemble) ---
-CAPS = {"dolly": 3000, "oasst1": 2500, "stackexchange": 2000, "idk-mrc": 2000, "squad": 1600, "tydiqa-id": 0}
+CAPS = {
+    "dolly": 6000,
+    "oasst1": 4500,
+    "stackexchange": 3200,
+    "idk-mrc": 1000,
+    "squad": 4000,
+    "tydiqa-id": 0,  # semua yang lolos (dedupe vs idk-mrc di global hash)
+    "ac-iquad": 6000,   # CC BY-4.0, izin owner 2026-12-20
+    "aya": 800,         # Apache-2.0, human-written
+}
 for src, cap in CAPS.items():
     cmd = f"{sys.executable} scripts/convert_sft_v3.py --source {src}"
     if cap:

@@ -339,6 +339,83 @@ def conv_squad(limit):
     return _emit(OUT / "sft-v3-squad.jsonl", gen(), limit)
 
 
+def conv_ac_iquad(limit):
+    """AC-IQuAD — CC BY-4.0, QA ID dari Wikipedia dibangun otomatis (template
+    grammar + Wikidata; teks konteks = Wikipedia asli, bukan draf LLM).
+    Sumber: github muhammadravi251001/ac-iquad (zip dipin per commit).
+    Izin owner 2026-12-20: dipakai sebagai sumber ID utama ekspansi."""
+    import ast
+    import io
+    import urllib.request
+    import zipfile
+
+    url = "https://raw.githubusercontent.com/muhammadravi251001/ac-iquad/43553c56a3d800733eb303e0badba52fb938f4b9/data/ac_iquad.zip"
+    zdir = OUT / "ac_iquad"
+    if not zdir.exists():
+        raw = urllib.request.urlopen(url, timeout=120).read()
+        with zipfile.ZipFile(io.BytesIO(raw)) as zf:
+            zf.extractall(zdir)
+    rows = []
+    for fname in ["single_train.json", "complex_train.json"]:
+        data = json.loads((zdir / fname).read_text())
+        for r in data:
+            ctx = (r.get("context") or "").strip()
+            q = (r.get("question") or "").strip()
+            try:
+                ans = ast.literal_eval(r.get("answer") or "{}")
+                names = ans.get("n") or []
+            except (ValueError, SyntaxError):
+                continue
+            text = (names[0] if names else "").strip()
+            if not ctx or not q or not text or text not in ctx:
+                continue
+            rows.append({"context": ctx, "question": q, "answers": {"text": [text]}})
+    print(f"[ac-iquad] {len(rows)} QA mentah dari zip", flush=True)
+    gen = _extractive_qa(rows, "ac-iquad", "CC-BY-4.0")
+    return _emit(OUT / "sft-v3-ac-iquad.jsonl", gen(), limit)
+
+
+def conv_aya(limit):
+    """Aya dataset (CohereLabs/aya_dataset) subset Bahasa Indonesia — Apache-2.0,
+    human-written. Parquet tunggal 137MB; filter language == 'Indonesian'."""
+    import pyarrow.parquet as pq
+    from huggingface_hub import hf_hub_download
+
+    token = _token()
+    local = Path(
+        hf_hub_download("CohereLabs/aya_dataset", "data/train-00000-of-00001.parquet", repo_type="dataset", token=token)
+    )
+    pf = pq.ParquetFile(local)
+    n = 0
+
+    def gen():
+        nonlocal n
+        for b in pf.iter_batches(batch_size=4096):
+            cols = [c.to_pylist() for c in b.columns]
+            names = b.schema.names
+            langs = cols[names.index("language")]
+            inputs = cols[names.index("inputs")]
+            targets = cols[names.index("targets")]
+            for i, lang in enumerate(langs):
+                if lang != "Indonesian":
+                    continue
+                prompt = (inputs[i] or "").strip()
+                ans = (targets[i] or "").strip()
+                if not prompt or not ans or len(ans) < 10:
+                    continue
+                n += 1
+                yield {
+                    "messages": [
+                        {"role": "user", "content": prompt},
+                        {"role": "assistant", "content": ans},
+                    ],
+                    "source": "aya-id",
+                    "license": "Apache-2.0",
+                }
+
+    return _emit(OUT / "sft-v3-aya.jsonl", gen(), limit)
+
+
 CONVERTERS = {
     "dolly": conv_dolly,
     "oasst1": conv_oasst1,
@@ -346,6 +423,8 @@ CONVERTERS = {
     "tydiqa-id": conv_tydiqa,
     "idk-mrc": conv_idk_mrc,
     "squad": conv_squad,
+    "ac-iquad": conv_ac_iquad,
+    "aya": conv_aya,
 }
 
 

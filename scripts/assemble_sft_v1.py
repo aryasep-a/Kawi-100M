@@ -21,12 +21,14 @@ from kawi.data import clean_records, dedup_records, find_contamination
 from kawi.io import read_jsonl, write_json, write_jsonl
 
 CAPS = {
-    "dolly": 3000,
-    "oasst1": 2500,
-    "stackexchange": 2000,
-    "tydiqa-id": None,  # semua yang lolos filter
+    "dolly-15k": 6000,
+    "oasst1": 4500,
+    "stackexchange": 3200,
+    "squad": 4000,
+    "tydiqa-id": None,
     "idk-mrc-human": 1000,
-    "squad": 791,
+    "ac-iquad": 6000,
+    "aya-id": 800,
 }
 FILES = {
     "dolly": "data/raw/sft-v3-dolly.jsonl",
@@ -35,6 +37,8 @@ FILES = {
     "tydiqa-id": "data/raw/sft-v3-tydiqa-id.jsonl",
     "idk-mrc-human": "data/raw/sft-v3-idk-mrc.jsonl",
     "squad": "data/raw/sft-v3-squad.jsonl",
+    "ac-iquad": "data/raw/sft-v3-ac-iquad.jsonl",
+    "aya-id": "data/raw/sft-v3-aya.jsonl",
 }
 
 
