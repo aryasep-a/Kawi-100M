@@ -1,5 +1,6 @@
 """Test regresi SFT (FIX SFT-07): path Stage B, substitusi workflow, guard secrets."""
 
+import ast
 import re
 from pathlib import Path
 
@@ -68,3 +69,22 @@ def test_workflow_poll_status_dan_fail_on_error() -> None:
 def test_workflow_substitusi_hanya_sed_sederhana() -> None:
     # sanity: tidak ada `#` delimiter dengan escape mati di baris substitusi run.py
     assert 's#^REF' not in SFT_WORKFLOW
+
+
+def test_assemble_caps_keys_match_files():
+    """Kesalahan iterasi 3: CAPS di-rename tapi FILES tidak -> KeyError saat runtime."""
+    import ast as _ast
+    src = REPO / "scripts" / "assemble_sft_v1.py"
+    tree = _ast.parse(src.read_text())
+    caps, files = {}, {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name) and t.id in ("CAPS", "FILES"):
+                    if isinstance(node.value, ast.Dict):
+                        keys = [
+                            k.value for k in node.value.keys if isinstance(k, ast.Constant)
+                        ]
+                        (caps if t.id == "CAPS" else files).update({k: 1 for k in keys})
+    assert files, "FILES tidak ketemu"
+    assert set(caps) == set(files), f"CAPS/FILES mismatch: caps={sorted(caps)} files={sorted(files)}"

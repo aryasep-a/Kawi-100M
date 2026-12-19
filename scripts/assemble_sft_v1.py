@@ -21,13 +21,13 @@ from kawi.data import clean_records, dedup_records, find_contamination
 from kawi.io import read_jsonl, write_json, write_jsonl
 
 CAPS = {
-    "dolly-15k": 6000,
+    "dolly": 6000,
     "oasst1": 4500,
     "stackexchange": 3200,
     "squad": 4000,
     "tydiqa-id": None,
     "idk-mrc-human": 1000,
-    "ac-iquad": 6000,
+    "ac-iquad": 10000,
     "aya-id": 800,
 }
 FILES = {
