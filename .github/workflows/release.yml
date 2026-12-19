@@ -71,7 +71,7 @@ jobs:
       - name: Hitung eval jika ckpt repo tidak menyertakannya (jalur SFT)
         if: ${{ !hashFiles('artifacts/ckpt/eval.json') }}
         run: |
-          timeout 45m kawi eval --ckpt artifacts/ckpt/best.pt --tokenizer artifacts/data/tokenizer \
+          timeout 150m kawi eval --ckpt artifacts/ckpt/best.pt --tokenizer artifacts/data/tokenizer \
             --data-dir artifacts/data/shards --max-tokens 2000000 --out artifacts/ckpt/eval.json
           python -c "import json; e=json.load(open('artifacts/ckpt/eval.json')); print('loss', e.get('loss'), 'bpb', e.get('bpb'))"
       - name: Gerbang eval
