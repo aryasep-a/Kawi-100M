@@ -11,7 +11,7 @@ CKPT_REPO = "KawiLM/kawi-100m-sft-ckpt"  # KAWI_SFT_CKPT_REPO
 BASE_MODEL = "KawiLM/kawi-100m"  # sumber best.pt base
 CORPUS_REPO = "KawiLM/kawi-corpus"  # tokenizer/* + eval/golden.jsonl
 HUMAN_REPO = "KawiLM/kawi-sft-human"  # human-only 1.231 (tahap B)
-EPOCHS_A = 3  # KAWI_EPOCHS_A (iterasi 2: 150 -> 450 step, gerbang golden gagal di run 1)
+EPOCHS_A = 3  # KAWI_EPOCHS_A (iterasi 3: dataset ~30K, 3 epoch ≈ 700 step)
 EPOCHS_B = 6  # KAWI_EPOCHS_B (iterasi 2: 28 -> 58 step)
 UPLOAD_EVERY_MIN = 60
 
