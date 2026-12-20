@@ -1,7 +1,5 @@
 # Kawi
 
-# Kawi
-
 A from-scratch, bilingual (Indonesian–English) language model — Kawi-100M **Base v0.5.0** and
 **Instruct v1.0.0 (experimental)** are released.
 
