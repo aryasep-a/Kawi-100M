@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kawi"
-version = "0.3.2.dev0"
-description = "Kawi: AI model untuk software engineering dan programming, dibangun dari nol (autograd, arsitektur, tokenizer, data, pretraining, SFT, evaluasi)."
+version = "1.0.0"
+description = "Kawi: bilingual (Indonesian-English) 100M LLM trained entirely from scratch - autograd, architecture, tokenizer, data, pretraining, SFT, eval, and export pipeline."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -27,6 +27,8 @@ kawi = "kawi.cli:main"
 
 [project.urls]
 Repository = "https://github.com/aryasep-a/Kawi"
+Homepage = "https://huggingface.co/KawiLM/kawi-100m-instruct"
+Issues = "https://github.com/aryasep-a/Kawi/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

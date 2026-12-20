@@ -1,5 +1,12 @@
 # Kawi
 
+[![CI](https://github.com/aryasep-a/Kawi/actions/workflows/ci.yml/badge.svg)](https://github.com/aryasep-a/Kawi/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
+[![Model weights: Apache-2.0](https://img.shields.io/badge/weights-Apache--2.0-informational.svg)](https://huggingface.co/KawiLM/kawi-100m)
+[![HF: Base v0.5.0](https://img.shields.io/badge/%F0%9F%A4%97-Base%20v0.5.0-yellow)](https://huggingface.co/KawiLM/kawi-100m)
+[![HF: Instruct v1.0.0 (experimental)](https://img.shields.io/badge/%F0%9F%A4%97-Instruct%20v1.0.0%20%28experimental%29-orange)](https://huggingface.co/KawiLM/kawi-100m-instruct)
+[![Dataset: kawi-corpus](https://img.shields.io/badge/%F0%9F%A4%97-corpus%2011.67B%20tokens-8A2BE2)](https://huggingface.co/datasets/KawiLM/kawi-corpus)
+
 A from-scratch, bilingual (Indonesian–English) language model — Kawi-100M **Base v0.5.0** and
 **Instruct v1.0.0 (experimental)** are released.
 
@@ -51,6 +58,17 @@ Working:
 Not yet:
 
 - Instruction-following quality that passes a strict gate (100M capacity limit — see model card).
+
+## Released artifacts
+
+| Artifact | Where | Format |
+|---|---|---|
+| Base v0.5.0 | [KawiLM/kawi-100m](https://huggingface.co/KawiLM/kawi-100m) | safetensors, best.pt, ONNX fp32 + int8 |
+| Instruct v1.0.0 (experimental) | [KawiLM/kawi-100m-instruct](https://huggingface.co/KawiLM/kawi-100m-instruct) | safetensors, GGUF f16 + q8_0, ONNX fp32 + int8 |
+| Pipeline validation ckpt | [KawiLM/kawi-tiny](https://huggingface.co/KawiLM/kawi-tiny) | best.pt, ONNX int8 |
+| Pretraining corpus | [KawiLM/kawi-corpus](https://huggingface.co/datasets/KawiLM/kawi-corpus) | uint16 shards + per-part meta |
+| Tokenizer (32k BPE) | [KawiLM/kawi-tokenizer](https://huggingface.co/KawiLM/kawi-tokenizer) | tokenizer.json |
+| Web demo | [aryaseptian.my.id](https://aryaseptian.my.id) | kawi-20m-ckpt-a0 weights, numpy inference |
 
 ## Release plan
 
@@ -144,4 +162,4 @@ tests/            pytest tests
 
 ## License
 
-Code: MIT. Model weights (once released): Apache-2.0.
+Code: MIT. Model weights: Apache-2.0 (released on Hugging Face under [KawiLM](https://huggingface.co/KawiLM)).
