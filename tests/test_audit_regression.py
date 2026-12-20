@@ -48,14 +48,17 @@ def test_check_format_python_wajib_tag():
     assert check_format("```py\nx = 1\n```", "code:python")
 
 
-def test_gate_current_hilang_menghasilkan_error(capsys):
-    """AUD-006: --current diberikan tapi file tidak ada = error, bukan diam-diam lolos."""
+def test_gate_current_hilang_tanpa_pembanding(capsys):
+    """AUD-006 revisi: --current hilang = rilis pertama, gate jalan tanpa
+    pembanding (perilaku lama exit 2 membuat rilis pertama mustahil; kegagalan
+    nyata run 50604408911). Regresi tetap terjaga lewat max_drop saat rilis
+    berikutnya punya eval.json."""
     cand = Path("/tmp/audit-gate-cand.json")
     cand.write_text(json.dumps({"bpb": 1.0}))
-    with pytest.raises(SystemExit) as e:
-        main(["gate", "--candidate", str(cand), "--current", "/tmp/audit-tidak-ada.json"])
-    assert e.value.code == 2
-    assert "tidak ditemukan" in capsys.readouterr().out
+    code = main(["gate", "--candidate", str(cand), "--current", "/tmp/audit-tidak-ada.json"])
+    out = capsys.readouterr().out
+    assert "tidak ditemukan" in out and "tanpa pembanding" in out
+    assert code == 0
     cand.unlink()
 
 
