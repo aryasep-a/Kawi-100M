@@ -1,0 +1,21 @@
+name: Permintaan Fitur
+description: Usulkan fitur atau perbaikan kemampuan.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Masalah yang ingin dipecahkan
+      description: Skenario penggunaan, bukan solusinya.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Usulan solusi
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatif yang sudah dipertimbangkan

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Pertanyaan & diskusi
+    url: https://github.com/aryasep-a/Kawi/discussions
+    about: Pertanyaan umum, ide, dan diskusi training/dataset.

@@ -1,0 +1,38 @@
+name: Laporan Bug
+description: Laporkan sesuatu yang tidak berjalan seperti seharusnya.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Terima kasih sudah melapor. Isi sebanyak yang relevan.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Apa yang terjadi?
+      description: Perilaku yang diharapkan vs yang terjadi.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Langkah reproduksi
+      placeholder: |
+        1. kawi train --config ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versi / commit
+      placeholder: v1.0.0 atau SHA commit
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log / traceback
+      render: shell
+  - type: textarea
+    id: extra
+    attributes:
+      label: Konteks tambahan
+      description: Config, OS, versi Python, dsb.
