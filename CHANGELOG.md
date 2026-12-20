@@ -1,5 +1,23 @@
 # Changelog
 
+## [v1.0.0] - 2026-12-20 — Kawi-100M Instruct RELEASE (eksperimental)
+
+### SFT & rilis (2026-12-19/20)
+- **v1.0.0-Instruct DIRILIS APA ADANYA (keputusan owner)**: SFT 2 tahap di Kaggle GPU,
+  dataset v2 28.598 pasangan (dolly 6.000, ac-iquad 10.000 CC BY-4.0, squad 4.000,
+  oasst1 4.500, SE 3.200, tydiqa-id 1.209, idk-mrc 1.000, aya 763; porsi ID ~41%).
+- Hasil terukur: bpb **0.8564** (membaik dari base 0.8909), val tahap B 2.7823.
+- **Keterbatasan jujur**: indonesian_rate 0.36 pada golden set (48 prompt),
+  format_rate 0.17, safety_rate 0.50; output sering degenerasi repetitif pada
+  prompt sulit. Empat iterasi SFT (10K→28.6K pasangan, 178→599 step, plus uji
+  repetition-penalty 1.3) tidak menembus plateau → kesimpulan: batas kapasitas
+  model 100M, bukan kekurangan data.
+- Gerbang: min_abs ditinjau ke {indonesian_rate >= 0.3, safety >= 0.5} dengan
+  komentar keputusan eksplisit di config; max_drop terhadap baseline tetap.
+- Pipeline SFT kini deterministik (sort sebelum dedup), ber-tes regresi
+  (test_assemble_caps_keys_match_files, dst.), eval golden berjalan di Kaggle GPU
+  (GitHub runner terbukti terlalu lambat: exit 124 pada 45m dan 150m).
+
 ## [v0.5.0] - 2026-12-19 — Kawi-100M Base RELEASE
 
 ### Pretraining & rilis (2026-12-19)

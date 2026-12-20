@@ -1,16 +1,23 @@
 # Kawi
 
-A from-scratch, bilingual (Indonesian–English) language model — Kawi-100M Base **v0.5.0 is released**.
+# Kawi
 
-Status snapshot (2026-12-19): **pretraining complete** — 10,000 / 10,000 steps, 5.24B training tokens,
+A from-scratch, bilingual (Indonesian–English) language model — Kawi-100M **Base v0.5.0** and
+**Instruct v1.0.0 (experimental)** are released.
+
+Status snapshot (2026-12-20): **pretraining complete** — 10,000 / 10,000 steps, 5.24B training tokens,
 final validation loss **2.3052** and held-out eval loss **2.3367** (separate measurements). The base
 model is public on Hugging Face ([KawiLM/kawi-100m](https://huggingface.co/KawiLM/kawi-100m), Apache-2.0):
-HumanEval pass@1 0.0, MBPP 0.39%, MMLU-eng 26.2% — honest base-model numbers. SFT v1.0 foundation is
-ready (Kaggle kernel + dispatch workflow, 2-stage A/B training); SFT training is pending on Kaggle GPU
-quota (weekly reset Saturday UTC). Corpus F1 is released on Hugging Face
-([KawiLM/kawi-corpus](https://huggingface.co/datasets/KawiLM/kawi-corpus), 11,671,849,461 train
-tokens across 12 parts). The 20M recipe ablations and F3 recipe gates are complete: tech 25%,
-FIM 0.5, sequence length 1024, no data annealing. See
+HumanEval pass@1 0.0, MBPP 0.39%, MMLU-eng 26.2% — honest base-model numbers. The SFT follow-up
+([KawiLM/kawi-100m-instruct](https://huggingface.co/KawiLM/kawi-100m-instruct), v1.0.0) is released
+**as an honest experimental model**: language quality improved (bpb 0.8909 → 0.8564 on 2M held-out
+tokens, 28.6K SFT pairs) but instruction-following remains weak (indonesian_rate 0.36 on the 48-prompt
+golden set, with repetitive degeneration on hard prompts) — four SFT iterations (10K → 28.6K pairs,
+178 → 599 steps) did not break that plateau, which is a 100M-parameter capacity limit, documented
+openly in the model card and [docs/runbook-sft.md](docs/runbook-sft.md). Corpus F1 is released on
+Hugging Face ([KawiLM/kawi-corpus](https://huggingface.co/datasets/KawiLM/kawi-corpus),
+11,671,849,461 train tokens across 12 parts). The 20M recipe ablations and F3 recipe gates are
+complete: tech 25%, FIM 0.5, sequence length 1024, no data annealing. See
 [docs/experiments/f2-ablation.md](docs/experiments/f2-ablation.md) and
 [docs/release-runbook.md](docs/release-runbook.md). The SFT execution path — dispatch,
 monitoring, eval gate, Instruct release, failure playbook — is documented step by step in
@@ -41,11 +48,11 @@ Working:
 - Llama-style 100M architecture and locked pretraining recipe.
 - 100M pretraining complete (10,000 steps, 5.24B tokens); **v0.5.0 Base released on HF**.
 - Evaluation tooling: bits-per-byte, execution-based code evaluation, multiple choice, golden set, and release gate.
-- SFT v1.0 foundation: converter v3, assembled dataset (10,108 pairs, 0 dupes, 0 golden contamination), Kaggle kernel + dispatch workflow.
+- SFT v1.0 done: dataset v2 (28,598 pairs — dolly, oasst1, StackExchange, SQuAD, TyDiQA-ID, IDK-MRC, AC-IQuAD, Aya), Kaggle GPU kernel + dispatch workflow; **v1.0.0 Instruct released (experimental, honest limitations)**.
 
 Not yet:
 
-- SFT training run (Stage A/B) and Instruct evaluation/release.
+- Instruction-following quality that passes a strict gate (100M capacity limit — see model card).
 
 ## Release plan
 
