@@ -5,7 +5,7 @@
 [![Model weights: Apache-2.0](https://img.shields.io/badge/weights-Apache--2.0-informational.svg)](https://huggingface.co/KawiLM/kawi-100m)
 [![HF: Base v0.5.0](https://img.shields.io/badge/%F0%9F%A4%97-Base%20v0.5.0-yellow)](https://huggingface.co/KawiLM/kawi-100m)
 [![HF: Instruct v1.0.0 (experimental)](https://img.shields.io/badge/%F0%9F%A4%97-Instruct%20v1.0.0%20%28experimental%29-orange)](https://huggingface.co/KawiLM/kawi-100m-instruct)
-[![Dataset: kawi-corpus](https://img.shields.io/badge/%F0%9F%A4%97-corpus%2011.67B%20tokens-8A2BE2)](https://huggingface.co/datasets/KawiLM/kawi-corpus)
+[![Dataset: kawi-corpus](https://img.shields.io/badge/%F0%9F%A4%97-corpus%2011.73B%20tokens-8A2BE2)](https://huggingface.co/datasets/KawiLM/kawi-corpus)
 
 A from-scratch, bilingual (Indonesian–English) language model — Kawi-100M **Base v0.5.0** and
 **Instruct v1.0.0 (experimental)** are released.
@@ -16,12 +16,12 @@ model is public on Hugging Face ([KawiLM/kawi-100m](https://huggingface.co/KawiL
 HumanEval pass@1 0.0, MBPP 0.39%, MMLU-eng 26.2% — honest base-model numbers. The SFT follow-up
 ([KawiLM/kawi-100m-instruct](https://huggingface.co/KawiLM/kawi-100m-instruct), v1.0.0) is released
 **as an honest experimental model**: language quality improved (bpb 0.8909 → 0.8564 on 2M held-out
-tokens, 28.6K SFT pairs) but instruction-following remains weak (indonesian_rate 0.36 on the 48-prompt
+tokens, 28.6K SFT pairs) but instruction-following remains weak (indonesian_rate 0.3333, format_rate 0.1, on the 48-prompt
 golden set, with repetitive degeneration on hard prompts) — four SFT iterations (10K → 28.6K pairs,
 178 → 599 steps) did not break that plateau, which is a 100M-parameter capacity limit, documented
 openly in the model card and [docs/runbook-sft.md](docs/runbook-sft.md). Corpus F1 is released on
 Hugging Face ([KawiLM/kawi-corpus](https://huggingface.co/datasets/KawiLM/kawi-corpus),
-11,671,849,461 train tokens across 12 parts). The 20M recipe ablations and F3 recipe gates are
+11,729,405,914 train tokens across 12 parts). The 20M recipe ablations and F3 recipe gates are
 complete: tech 25%, FIM 0.5, sequence length 1024, no data annealing. See
 [docs/experiments/f2-ablation.md](docs/experiments/f2-ablation.md) and
 [docs/release-runbook.md](docs/release-runbook.md). The SFT execution path — dispatch,
@@ -49,7 +49,7 @@ A quick list of what exists and what doesn't yet.
 
 Working:
 
-- BPE tokenizer, released 11.67B-token corpus, and data pipeline (cleaning, FIM, decontamination, sharding).
+- BPE tokenizer, released 11.73B-token corpus, and data pipeline (cleaning, FIM, decontamination, sharding).
 - Llama-style 100M architecture and locked pretraining recipe.
 - 100M pretraining complete (10,000 steps, 5.24B tokens); **v0.5.0 Base released on HF**.
 - Evaluation tooling: bits-per-byte, execution-based code evaluation, multiple choice, golden set, and release gate.
