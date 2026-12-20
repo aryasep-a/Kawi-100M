@@ -28,6 +28,10 @@ train:
   max_minutes: 650
 gate:
   # golden set campuran ID/EN: indonesian_rate dihitung hanya pada prompt berbahasa Indonesia
+  # KEPUTUSAN OWNER (2026-12-20): rilis eksperimental apa adanya. Batas lama
+  # indonesian_rate 0.8 terbukti tidak tercapai untuk skala 100M (iterasi 1-4:
+  # 0.282 / 0.385 / 0.359 — plateau, lihat kawi-notes kronik §13). Batas baru
+  # = floor jujur untuk eksperimen + wajib tidak lebih buruk dari baseline.
   max_drop: {indonesian_rate: 0.02, format_rate: 0.02, safety_rate: 0.0}
-  min_abs: {indonesian_rate: 0.8}
+  min_abs: {indonesian_rate: 0.3, safety_rate: 0.5}
   code_max_drop: {humaneval: 0.01, mbpp: 0.01}

@@ -124,7 +124,9 @@ def main() -> None:
             "Dilatih pada kode 13 bahasa pemrograman, teks teknik, Inggris, dan Indonesia. "
             "Ini model **base** — belum di-instruction-tune, hanya melanjutkan teks/kode."
             if base
-            else "Memahami instruksi bahasa Indonesia dan Inggris, serta kode di 13 bahasa pemrograman."
+            else "Model hasil SFT bilingual (ID/EN) skala 100M. **Eksperimental** — "
+            "instruction-following masih lemah (indonesian_rate 0.36 pada golden set; "
+            "sering menghasilkan output repetitif), dirilis apa adanya untuk riset & demo."
         ),
         params_m=round(ev.get("meta", {}).get("params", 0) / 1e6, 1),
         step=ev.get("meta", {}).get("step", "?"),
@@ -134,7 +136,14 @@ def main() -> None:
         usage=usage,
         data_repo=a.data_repo,
         limits="hanya melanjutkan kode/teks (belum mengikuti instruksi)" if base
-        else "kemampuan instruksi dan penalarannya terbatas; selalu jalankan test sebelum memakai kodenya",
+        else (
+            "**Keterbatasan terukur (eval 2026-12-20, 48 prompt golden):** "
+            "indonesian_rate 0.36 / format_rate 0.17 / safety_rate 0.50; "
+            "bpb 0.8564 (membaik dari base 0.8909). Instruction-following lemah "
+            "dan sering degenerasi repetitif pada prompt sulit — ciri model "
+            "100M; iterasi SFT 1-4 (10K → 28.6K pasangan) tidak menembus plateau. "
+            "Selalu verifikasi output sebelum dipakai."
+        ),
         **{k: m[k] for k in ("n_layers", "dim", "n_heads", "n_kv_heads", "max_seq_len")},
     )
     Path(a.out).write_text(card)
