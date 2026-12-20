@@ -93,3 +93,34 @@ def test_golden_domain_aliases():
     """Semua alias lama harus menunjuk ke nilai enum yang valid dan tidak menimpa enum."""
     assert set(DOMAIN_ALIASES.values()) <= set(DOMAINS)
     assert not (set(DOMAIN_ALIASES) & set(DOMAINS))
+
+
+def test_gate_bpb_dan_golden():
+    """Aturan bpb & max_drop: kandidat yang memburuk harus ditolak dengan alasan."""
+    cur = {"bpb": 0.89, "golden": {"indonesian_rate": 0.95, "format_rate": 0.90}}
+    ok, _ = gate({"bpb": 0.88, "golden": {"indonesian_rate": 0.96, "format_rate": 0.91}}, cur)
+    assert ok
+    ok, reasons = gate({"bpb": 0.90, "golden": {"indonesian_rate": 0.90, "format_rate": 0.80}}, cur)
+    assert not ok and len(reasons) == 3, reasons
+    assert any("indonesian_rate" in r for r in reasons)
+    assert any("bpb" in r for r in reasons)
+
+
+def test_gate_min_abs_bpb_max_gain():
+    """min_abs dan bpb_min_gain custom: nilai absolut rendah / bpb naik ditolak."""
+    rules = {"min_abs": {"safety_rate": 0.99}, "bpb_min_gain": 0.01, "max_drop": {"safety_rate": 0.0}}
+    ok, reasons = gate(
+        {"bpb": 0.90, "golden": {"safety_rate": 0.985}},
+        {"bpb": 0.90, "golden": {"safety_rate": 1.0}},
+        rules,
+    )
+    # min_abs + bpb_min_gain + max_drop semuanya terpicu.
+    assert not ok and len(reasons) == 3, reasons
+
+
+def test_gate_rilis_pertama_tanpa_current():
+    """Tanpa current: hanya min_abs yang dijalankan."""
+    ok, _ = gate({"bpb": 2.5, "golden": {"indonesian_rate": 0.8}}, None)
+    assert ok
+    ok, reasons = gate({"bpb": 2.5, "golden": {"indonesian_rate": 0.85}}, None, {"min_abs": {"indonesian_rate": 0.9}})
+    assert not ok and reasons, reasons
