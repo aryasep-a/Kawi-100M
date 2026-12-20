@@ -157,7 +157,11 @@ def cmd_eval(a) -> int:
                                    for s in loader.sources}
     if a.golden:
         items = list(read_jsonl(a.golden))[: a.limit or None]
-        rows = run_golden(items, make_generator(model, tok, max_new_tokens=a.max_new_tokens), a.system)
+        rows = run_golden(
+            items,
+            make_generator(model, tok, max_new_tokens=a.max_new_tokens, repetition_penalty=a.repetition_penalty),
+            a.system,
+        )
         result["golden"] = aggregate(rows)
         result["answers"] = rows
     write_json(a.out, result)
@@ -329,6 +333,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--ckpt", required=True)
     s.add_argument("--tokenizer", default="artifacts/tokenizer")
     s.add_argument("--data-dir", help="folder shard (pakai val_*.bin)")
+    s.add_argument("--repetition-penalty", type=float, default=1.1)
     s.add_argument("--golden", help="mis. data/eval/golden.jsonl (untuk model hasil SFT)")
     s.add_argument("--system")
     s.add_argument("--limit", type=int)

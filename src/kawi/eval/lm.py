@@ -38,7 +38,13 @@ def bits_per_byte(
 
 
 def make_generator(
-    model, tokenizer, device: str | None = None, max_new_tokens: int = 256, temperature: float = 0.0, seed: int = 0
+    model,
+    tokenizer,
+    device: str | None = None,
+    max_new_tokens: int = 256,
+    temperature: float = 0.0,
+    seed: int = 0,
+    repetition_penalty: float = 1.1,
 ):
     """Kembalikan fungsi prompt -> jawaban memakai template chat Kawi.
 
@@ -61,6 +67,7 @@ def make_generator(
             return ""
         x = torch.tensor([ids], device=dev)
         out = model.generate(x, max_new_tokens=min(max_new_tokens, budget), temperature=temperature,
+                             repetition_penalty=repetition_penalty,
                              stop_ids=(END, EOS), generator=g)
         return tokenizer.decode(out[0, len(ids):].tolist())
 
