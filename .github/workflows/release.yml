@@ -45,6 +45,8 @@ jobs:
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[hub]"
+          # convert_hf_to_gguf.py (llama.cpp) import transformers + sentencepiece.
+          pip install transformers sentencepiece
           # Pin ke commit supaya GGUF exporter tidak berubah diam-diam.
           git clone https://github.com/ggml-org/llama.cpp /tmp/llama.cpp && git -C /tmp/llama.cpp checkout 72a780e6a6b5e64aee96379f67765760003d7948
           pip install /tmp/llama.cpp/gguf-py sentencepiece
