@@ -1,5 +1,13 @@
 # Rencana Induk Kawi
 
+> **STATUS (2026-12-20): PROYEK SELESAI & DIFROZEN di v1.0.0.**
+> Dokumen ini adalah catatan rencana generasi 1 (Kawi-100M). Pelajaran utamanya: memaksakan
+> multilingual + code ke 100M parameter terlalu ambisius dan hasil akhirnya kurang memuaskan.
+> Keputusan: proyek baru terpisah **[Kawi-200M](https://github.com/aryasep-a/Kawi-200M)** dengan
+> arah berbeda (model chat bahasa Indonesia), corpus/tokenizer/kode dibangun ulang dari nol.
+> Tidak ada rencana rilis baru di repo ini.
+
+
 Dokumen ini adalah sumber kebenaran untuk arah Kawi: identitas, visi, misi, prinsip, cakupan
 kemampuan, strategi teknis, dan cara mengukur kemajuan. Tahapan per fase ada di
 [roadmap.md](roadmap.md), jalur menuju agent di [agent.md](agent.md), identitas visual di

@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.0.0-final] — 2026-12-20
+### Ditutup
+- Proyek Kawi-100M dinyatakan selesai dan difrozen. Keputusan owner: ambisi multilingual + code
+  pada 100M parameter terlalu besar sehingga hasil kurang memuaskan.
+- Penerus: proyek terpisah **Kawi-200M** (fokus model chat bahasa Indonesia, corpus/tokenizer
+  dibangun ulang dari nol). Repo ini tetap online sebagai eksperimen selesai — tanpa rilis baru.
+
+
 ## [v1.0.0] - 2026-12-20 — Kawi-100M Instruct RELEASE (eksperimental)
 
 ### SFT & rilis (2026-12-19/20)

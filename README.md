@@ -10,6 +10,20 @@
 A from-scratch, bilingual (Indonesian–English) language model — Kawi-100M **Base v0.5.0** and
 **Instruct v1.0.0 (experimental)** are released.
 
+> **Status: this project is complete and frozen at v1.0.0 (Kawi-100M).**
+>
+> Kawi-100M was an experiment: build a bilingual (Indonesian–English) language model from
+> scratch, at 0 budget. It shipped honestly — Base v0.5.0 and Instruct v1.0.0, with every
+> number and failure documented — and it also taught its main lesson the hard way: forcing a
+> 100M-parameter model to cover *multilingual + code* was too ambitious, and the result was
+> not satisfying.
+>
+> **The successor is a separate project: [Kawi-200M](https://github.com/aryasep-a/Kawi-200M).**
+> Different direction (Indonesian-only chat model), fresh corpus, fresh tokenizer, fresh
+> training code — rebuilt from scratch with a new, cleaner workflow. Kawi-100M stays online
+> as a finished experiment (artifacts, weights, demo, docs); no further 100M releases are
+> planned.
+
 Status snapshot (2026-12-20): **pretraining complete** — 10,000 / 10,000 steps, 5.24B training tokens,
 final validation loss **2.3052** and held-out eval loss **2.3367** (separate measurements). The base
 model is public on Hugging Face ([KawiLM/kawi-100m](https://huggingface.co/KawiLM/kawi-100m), Apache-2.0):
