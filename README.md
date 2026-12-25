@@ -1,6 +1,6 @@
 # Kawi
 
-[![CI](https://github.com/aryasep-a/Kawi/actions/workflows/ci.yml/badge.svg)](https://github.com/aryasep-a/Kawi/actions/workflows/ci.yml)
+[![CI](https://github.com/aryasep-a/Kawi-100M/actions/workflows/ci.yml/badge.svg)](https://github.com/aryasep-a/Kawi-100M/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
 [![Model weights: Apache-2.0](https://img.shields.io/badge/weights-Apache--2.0-informational.svg)](https://huggingface.co/KawiLM/kawi-100m)
 [![HF: Base v0.5.0](https://img.shields.io/badge/%F0%9F%A4%97-Base%20v0.5.0-yellow)](https://huggingface.co/KawiLM/kawi-100m)

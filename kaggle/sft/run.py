@@ -33,10 +33,10 @@ def sh(cmd: str) -> None:
 # --- setup: clone repo Kawi, install, ambil HF_TOKEN dari Kaggle Secrets ---
 # (pola sama dengan kaggle/pretrain/run.py — kredensial via dataset kawi-creds)
 if re.fullmatch(r"[0-9a-f]{40}", REF):
-    sh(f"git clone --depth 1 https://github.com/aryasep-a/Kawi.git {TMP}/Kawi")
+    sh(f"git clone --depth 1 https://github.com/aryasep-a/Kawi-100M.git {TMP}/Kawi")
     sh(f"git -C {TMP}/Kawi fetch --depth 1 origin {REF} && git -C {TMP}/Kawi checkout --detach FETCH_HEAD")
 else:
-    sh(f"git clone --depth 1 --branch {REF} https://github.com/aryasep-a/Kawi.git {TMP}/Kawi")
+    sh(f"git clone --depth 1 --branch {REF} https://github.com/aryasep-a/Kawi-100M.git {TMP}/Kawi")
 sh(f"{sys.executable} -m pip install -q -e '{TMP}/Kawi[hub]'")
 sys.path.insert(0, f"{TMP}/Kawi/src")
 os.chdir(f"{TMP}/Kawi")

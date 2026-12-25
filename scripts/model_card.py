@@ -71,7 +71,7 @@ HumanEval, MBPP, dan MMLU bidang teknik (13-gram). Shard tersimpan di `{data_rep
 Model kecil yang dilatih dengan komputasi gratis: sering salah fakta, bisa mengulang, dan
 {limits}. Jangan dipakai untuk keputusan penting.
 
-Kode: https://github.com/aryasep-a/Kawi
+Kode: https://github.com/aryasep-a/Kawi-100M
 """
 
 

@@ -26,9 +26,9 @@ dev = ["pytest>=9.2.0", "ruff>=0.17.6", "transformers>=5.20.2", "onnx>=1.23.2,<2
 kawi = "kawi.cli:main"
 
 [project.urls]
-Repository = "https://github.com/aryasep-a/Kawi"
+Repository = "https://github.com/aryasep-a/Kawi-100M"
 Homepage = "https://huggingface.co/KawiLM/kawi-100m-instruct"
-Issues = "https://github.com/aryasep-a/Kawi/issues"
+Issues = "https://github.com/aryasep-a/Kawi-100M/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
