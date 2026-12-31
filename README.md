@@ -1,5 +1,7 @@
 # Kawi
 
+Built by Arya Septian Anggara — AI/ML engineer, Indonesia. Portfolio: https://aryaseptian.my.id · GitHub: https://github.com/aryasep-a · HF: https://huggingface.co/aryasptn-a
+
 [![CI](https://github.com/aryasep-a/Kawi-100M/actions/workflows/ci.yml/badge.svg)](https://github.com/aryasep-a/Kawi-100M/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE)
 [![Model weights: Apache-2.0](https://img.shields.io/badge/weights-Apache--2.0-informational.svg)](https://huggingface.co/KawiLM/kawi-100m)
